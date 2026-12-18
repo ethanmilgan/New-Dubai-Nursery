@@ -1,0 +1,23 @@
+﻿import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {getCliClient} from 'sanity/cli';
+import {projectId,dataset,apiVersion} from '../sanity/project.js';
+import {defaultPolicy} from '../content/policies.js';
+const client=getCliClient({apiVersion}).withConfig({projectId,dataset,useCdn:false,perspective:'raw'});
+const docs=await client.fetch('*[_id in ["nurserySettings","drafts.nurserySettings"]]');
+assert.ok(docs.some(d=>d._id==='nurserySettings'));
+const missing=docs.filter(doc=>!doc.policies?.document?.asset?._ref);
+console.log(`${missing.length} settings documents need the policy handbook.`);
+if(process.argv.includes('--write') && missing.length){
+ await fs.mkdir('.photo-review/backups',{recursive:true});
+ await fs.writeFile(`.photo-review/backups/policies-${Date.now()}.json`,JSON.stringify(docs,null,2));
+ const bytes=await fs.readFile(new URL(`../public${defaultPolicy.url}`,import.meta.url));
+ assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
+ const asset=await client.assets.upload('file',bytes,{filename:'NDNELC-Policies-Procedures-2026-27.pdf',contentType:'application/pdf'});
+ let tx=client.transaction();
+ for(const doc of missing)tx=tx.patch(doc._id,p=>p.ifRevisionId(doc._rev).set({policies:{...doc.policies,_type:'object',academicYear:doc.policies?.academicYear || defaultPolicy.academicYear,document:{_type:'file',asset:{_type:'reference',_ref:asset._id}}}}));
+ await tx.commit();
+ const saved=await client.getDocument('nurserySettings');
+ assert.ok(saved.policies.document.asset._ref);
+ console.log('Published the policy PDF and academic year. Other settings preserved.');
+}else console.log('Existing policy selections preserved. Use --write to import if missing.');

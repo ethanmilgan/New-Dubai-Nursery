@@ -67,6 +67,11 @@ const parentDocuments = [t('text-6', "Parent Passport and Visa Copies"), t('text
               </a>
             ))}
           </div>
+          <div className="mt-10 rounded-[28px] bg-[var(--cream)] p-7 sm:p-9">
+            <h3 className="font-display text-3xl text-[var(--palm)]">Policies &amp; Procedures</h3>
+            <p className="mt-3 text-sm leading-7 text-[var(--ink-muted)]">Read our parent handbook for information about fees, attendance, health, safeguarding and daily routines.</p>
+            <Link href="/policies" className="button button-outline mt-6">View Policies &amp; Procedures <ArrowIcon /></Link>
+          </div>
         </div>
       </section>
 

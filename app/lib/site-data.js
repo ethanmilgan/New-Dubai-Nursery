@@ -36,9 +36,8 @@ export const learningAreas = [
 ];
 
 export const forms = [
-  { name: "General Information", file: "GENERAL-INFORMATION.pdf" },
-  { name: "Admission Form", file: "NDNELC-Admission-Form.pdf" },
-  { name: "Health Declaration", file: "HEALTH-DECLARATION-FORM.pdf" },
-  { name: "Transport Form", file: "TRANSPORT-FORM.pdf" },
-  { name: "Authorised Pick Up", file: "AUTHORISED-PICK-UP-FORM.pdf" }
+  { name: "Admission Form", file: "NDNELC-ADMISSION-FORM-2026.pdf" },
+  { name: "Health Declaration Form", file: "NDNELC-HEALTH-DECLARATION-FORM-2026.pdf" },
+  { name: "Transport Form", file: "NDNELC-TRANSPORT-FORM-2026.pdf" },
+  { name: "Authorized Pick Up Form", file: "NDNELC-AUTHORIZED-PICK-UP-FORM-2026.pdf" }
 ];

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 
 const root = path.resolve('out');
-for (const route of ['', 'about', 'curriculum', 'admissions', 'contact', 'studio']) {
+for (const route of ['', 'about', 'curriculum', 'admissions', 'contact', 'policies', 'studio']) {
   const html = await readFile(path.join(root, route, 'index.html'), 'utf8');
   assert(html.includes('<html'), `Missing HTML for /${route}`);
   assert(!html.includes('/_next/image?'), `Server image endpoint in /${route}`);

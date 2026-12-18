@@ -21,13 +21,13 @@ for (const page of pages) {
 const usedAssets = result.pages.flatMap(page => page.photos.map(position => position.photo.image.asset._ref));
 assert.equal(new Set(usedAssets).size, usedAssets.length, 'A photograph is repeated on the website');
 assert.ok(result.settings.phone && result.settings.email, 'Missing nursery settings');
-assert.equal(result.settings.forms.length, 5);
+assert.equal(result.settings.forms.length, 4);
 for (const form of result.settings.forms) {
   assert.match(form.url, /^https:\/\/cdn\.sanity\.io\/files\/jkg6va26\/production\//);
   const response = await fetch(form.url, {method: 'HEAD'});
   assert.equal(response.status, 200, `Missing PDF: ${form.name}`);
 }
-console.log(`Verified public CMS: ${library.length} photos, ${pages.length} pages, ${pages.reduce((n,p)=>n+p.photos.length,0)} image positions and 5 PDFs.`);
+console.log(`Verified public CMS: ${library.length} photos, ${pages.length} pages, ${pages.reduce((n,p)=>n+p.photos.length,0)} image positions and 4 PDFs.`);
 if (process.env.SITE_URL) {
   const imageUrls = new Set();
   for (const page of pages) {

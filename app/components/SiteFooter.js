@@ -13,7 +13,7 @@ export default function SiteFooter({ contact = defaultContact }) {
         </div>
         <div>
           <FooterTitle>Explore</FooterTitle>
-          <div className="mt-5 grid gap-2.5 text-sm text-white/65">{navItems.map((item) => <Link key={item.href} href={item.href} className="hover:text-[var(--sun)]">{item.label}</Link>)}</div>
+          <div className="mt-5 grid gap-2.5 text-sm text-white/65">{[...navItems, {href: "/policies", label: "Policies & Procedures"}].map((item) => <Link key={item.href} href={item.href} className="hover:text-[var(--sun)]">{item.label}</Link>)}</div>
         </div>
         <div>
           <FooterTitle>Contact</FooterTitle>
